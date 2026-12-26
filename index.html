@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <title>我的待辦清單</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="我的待辦首頁"><span class="brand-mark" aria-hidden="true">&#10003;</span> 今日</a>
+      <span class="today" id="today"></span>
+    </header>
+
+    <section class="content" aria-labelledby="page-title">
+      <div class="intro">
+        <p class="eyebrow">每天一點進步，累積成就</p>
+        <h1 id="page-title">待辦事項<span class="title-dot">.</span></h1>
+        <p class="subtitle" id="task-summary">為今天重要的事留出空間。</p>
+      </div>
+
+      <form class="add-form" id="task-form">
+        <label class="visually-hidden" for="task-input">新增待辦事項</label>
+        <span class="add-plus" aria-hidden="true">+</span>
+        <input id="task-input" name="task" type="text" placeholder="今天要完成什麼？" maxlength="120" autocomplete="off" required>
+        <button class="add-button" type="submit">新增</button>
+      </form>
+
+      <div class="list-heading">
+        <h2>我的清單 <span class="count" id="task-count">0</span></h2>
+        <div class="filters" role="group" aria-label="篩選待辦事項">
+          <button class="filter active" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="filter" type="button" data-filter="active" aria-pressed="false">待處理</button>
+          <button class="filter" type="button" data-filter="completed" aria-pressed="false">已完成</button>
+        </div>
+      </div>
+
+      <ul class="task-list" id="task-list" aria-live="polite"></ul>
+      <div class="empty-state" id="empty-state">
+        <span class="empty-icon" aria-hidden="true">&#10033;</span>
+        <p class="empty-title">目前沒有待辦事項</p>
+        <p class="empty-copy">在上方新增一項，開始今天的行動吧。</p>
+      </div>
+      <div class="list-footer">
+        <span id="remaining-count">尚有 0 項待辦</span>
+        <button class="clear-button" id="clear-completed" type="button" hidden>清除已完成</button>
+      </div>
+    </section>
+    <footer class="footer">一次做好一件事。</footer>
+  </main>
+</body>
+</html>
